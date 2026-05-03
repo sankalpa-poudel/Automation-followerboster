@@ -1,8 +1,8 @@
 const { chromium } = require('playwright');
 
 (async () => {
-  // Path to your Ubuntu Chrome profile - this keeps you logged in!
-  const userDataDir = `/home/san/.config/google-chrome/Default`;
+  // Use a project-local Chrome profile so the script can launch cleanly.
+  const userDataDir = `${process.cwd()}/.chrome-profile`;
 
   const browser = await chromium.launchPersistentContext(userDataDir, {
     headless: false,
@@ -13,8 +13,9 @@ const { chromium } = require('playwright');
   const page = await browser.newPage();
 
   try {
-    // 1. Target a famous page in your niche (Gaming/Tech)
-    const targetUrl = 'https://www.facebook.com/zuck/followers'; 
+    // Get URL from command-line (no email/password needed!)
+    const targetUrl = process.argv[2] || 'https://www.facebook.com/zuck/followers';
+    if (!process.argv[2]) console.log('Usage: node follow.js <facebook_url>');
     await page.goto(targetUrl);
     console.log("🚀 Navigated to target. Starting safe loop...");
 
